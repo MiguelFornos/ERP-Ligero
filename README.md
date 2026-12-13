@@ -179,6 +179,22 @@ npm run dev
 
 Abrir en el navegador la dirección local que indique Vite.
 
+## Capturas de pantalla
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Gestión de productos
+![Productos](screenshots/products.png)
+
+### Gestión de clientes
+![Clientes](screenshots/customers.png)
+
+### Gestión de ventas
+![Ventas](screenshots/sales.png)
+
+---
+
 ## Objetivo del proyecto
 
 Este proyecto fue desarrollado para aplicar conocimientos de desarrollo web, programación orientada a objetos, diseño de bases de datos, consumo de API REST, autenticación, autorización y gestión de operaciones empresariales.
