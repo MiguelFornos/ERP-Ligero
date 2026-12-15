@@ -160,9 +160,13 @@ function Navbar() {
 
       {/* Navegación */}
       <div className="flex-1 overflow-x-hidden overflow-y-auto px-3 py-8">
-        <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-          Menú principal
-        </p>
+
+        {/* Ocultar el título cuando el menú está contraído */}
+        {(isMobile || !collapsed) && (
+          <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Menú principal
+          </p>
+        )}
 
         <nav className="space-y-2">
           {navItems.map((item) => {
