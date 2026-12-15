@@ -248,7 +248,7 @@ function Navbar() {
 
       {/* Menú lateral de escritorio */}
       <aside
-        className={`sticky top-4 my-4 ml-4 hidden h-[calc(100vh-2rem)] shrink-0 flex-col rounded-2xl bg-slate-900 text-white shadow-xl transition-all duration-200 lg:flex ${
+        className={`sticky top-4 my-4 ml-4 hidden h-[calc(100vh-2rem)] shrink-0 flex-col rounded-2xl bg-slate-900 text-white shadow-xl transition-all duration-200 overflow-x-hidden lg:flex ${
           collapsed ? "w-20" : "w-64"
         }`}
       >
