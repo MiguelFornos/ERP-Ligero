@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -230,10 +231,10 @@ function Sales() {
   };
 
   return (
-    <div className="flex min-h-screen gap-2 bg-gray-100">
+    <div className="flex min-h-screen flex-col bg-gray-100 lg:flex-row">
       <Navbar />
 
-      <main className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="min-w-0 w-full flex-1 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
         <div className="mx-auto max-w-7xl">
 
           {/* ENCABEZADO */}
@@ -254,7 +255,7 @@ function Sales() {
                   setShowForm(true);
                   setError("");
                 }}
-                className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800"
+                className="w-full rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800 sm:w-auto"
               >
                 + Nueva venta
               </button>
@@ -263,7 +264,7 @@ function Sales() {
 
           {/* FORMULARIO DE VENTA */}
           {canCreateSale && showForm && (
-            <div className="mb-8 rounded-xl bg-white p-6 shadow-sm">
+            <div className="mb-6 rounded-xl bg-white p-4 shadow-sm sm:mb-8 sm:p-6">
 
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-semibold text-gray-800">
@@ -287,7 +288,7 @@ function Sales() {
           {/* HISTORIAL DE VENTAS */}
           <div className="overflow-hidden rounded-xl bg-white shadow-sm">
 
-            <div className="border-b border-gray-200 px-6 py-5">
+            <div className="border-b border-gray-200 px-4 py-5 sm:px-6">
               <h2 className="text-lg font-semibold text-gray-800">
                 Historial de ventas
               </h2>
@@ -298,7 +299,7 @@ function Sales() {
             </div>
 
             {/* BUSCADOR Y FILTROS */}
-            <div className="space-y-5 border-b border-gray-200 p-6">
+            <div className="space-y-5 border-b border-gray-200 p-4 sm:p-6">
 
               {/* BUSCADOR */}
               <div>
@@ -414,7 +415,7 @@ function Sales() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="text-sm font-medium text-blue-700 hover:text-blue-900"
+                  className="text-left text-sm font-medium text-blue-700 hover:text-blue-900"
                 >
                   Limpiar filtros
                 </button>
@@ -424,7 +425,7 @@ function Sales() {
 
             {/* MENSAJE DE ERROR */}
             {error && (
-              <div className="m-6 rounded-lg bg-red-100 p-4 text-sm text-red-700">
+              <div className="m-4 rounded-lg bg-red-100 p-4 text-sm text-red-700 sm:m-6">
                 {error}
               </div>
             )}
@@ -440,8 +441,8 @@ function Sales() {
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full min-w-[760px] text-left text-sm">
 
                     <thead className="bg-gray-50 text-xs uppercase text-gray-600">
                       <tr>
@@ -537,7 +538,7 @@ function Sales() {
                 </div>
 
                 {/* PAGINACIÓN */}
-                <div className="flex flex-col justify-between gap-4 border-t border-gray-200 px-6 py-4 sm:flex-row sm:items-center">
+                <div className="flex flex-col justify-between gap-4 border-t border-gray-200 px-4 py-4 sm:flex-row sm:items-center sm:px-6">
 
                   <p className="text-sm text-gray-500">
                     Mostrando{" "}
@@ -558,7 +559,7 @@ function Sales() {
                     {" "}ventas
                   </p>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
 
                     <button
                       type="button"
@@ -590,12 +591,12 @@ function Sales() {
 
           {/* MODAL: DETALLE DE VENTA */}
           {showDetails && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-3 sm:p-4">
 
-              <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white shadow-xl">
+              <div className="my-auto max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white shadow-xl">
 
                 {/* ENCABEZADO */}
-                <div className="flex items-center justify-between border-b border-gray-200 px-6 py-5">
+                <div className="flex items-center justify-between border-b border-gray-200 px-4 py-5 sm:px-6">
                   <h2 className="text-xl font-semibold text-gray-800">
                     Detalle de venta
                   </h2>
@@ -610,7 +611,7 @@ function Sales() {
                 </div>
 
                 {/* CONTENIDO */}
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
 
                   {loadingDetails ? (
                     <div className="py-10 text-center text-gray-500">
@@ -682,7 +683,7 @@ function Sales() {
                       </h3>
 
                       <div className="overflow-x-auto rounded-lg border border-gray-200">
-                        <table className="w-full text-left text-sm">
+                        <table className="w-full min-w-[550px] text-left text-sm">
 
                           <thead className="bg-gray-50 text-xs uppercase text-gray-600">
                             <tr>
@@ -725,7 +726,7 @@ function Sales() {
                       </div>
 
                       {/* TOTAL */}
-                      <div className="mt-6 flex justify-between rounded-lg bg-gray-50 p-4">
+                      <div className="mt-6 flex flex-col justify-between gap-2 rounded-lg bg-gray-50 p-4 sm:flex-row sm:items-center">
                         <span className="font-semibold text-gray-800">
                           Total de la venta
                         </span>
@@ -742,7 +743,7 @@ function Sales() {
                 </div>
 
                 {/* PIE DEL MODAL */}
-                <div className="flex justify-end border-t border-gray-200 px-6 py-4">
+                <div className="flex justify-end border-t border-gray-200 px-4 py-4 sm:px-6">
                   <button
                     type="button"
                     onClick={closeDetails}
@@ -763,5 +764,3 @@ function Sales() {
 }
 
 export default Sales;
-
-

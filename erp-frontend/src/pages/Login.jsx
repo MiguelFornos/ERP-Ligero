@@ -1,8 +1,8 @@
+
 import { useState } from "react";
 import { loginRequest } from "../services/api";
 import { saveToken } from "../services/auth";
 import { useNavigate } from "react-router-dom";
-import { Button } from "flowbite-react";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -41,70 +41,88 @@ function Login() {
   };
 
   return (
-    
-<div className="min-h-screen flex items-center justify-center bg-gray-100 px-4 cursor-default">
-  <form
-    onSubmit={handleSubmit}
-    className="w-full max-w-sm mx-auto bg-white p-8 rounded-xl shadow-md"
-  >
-    <h2 className="text-2xl font-bold text-center text-gray-800 mb-8 select-none">
-      Login ERP
-    </h2>
+    <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4 py-8 sm:px-6">
 
-    <div className="mb-5">
-      <label
-        htmlFor="username"
-        className="block mb-2.5 text-sm font-medium text-gray-900 select-none"
+      <form
+        onSubmit={handleSubmit}
+        className="mx-auto w-full max-w-md rounded-xl bg-white p-5 shadow-md sm:p-8"
       >
-        Usuario
-      </label>
 
-      <input
-        type="text"
-        id="username"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full px-3 py-2.5  cursor-text"
-        placeholder="Ingresa tu usuario"
-        required
-      />
+        {/* Encabezado */}
+        <div className="mb-7 text-center sm:mb-8">
+          <h2 className="text-2xl font-bold text-gray-800 sm:text-3xl">
+            ERP Ligero
+          </h2>
+
+          <p className="mt-2 text-sm text-gray-500">
+            Inicia sesión para continuar
+          </p>
+        </div>
+
+        {/* Usuario */}
+        <div className="mb-5">
+          <label
+            htmlFor="username"
+            className="mb-2 block text-sm font-medium text-gray-900"
+          >
+            Usuario
+          </label>
+
+          <input
+            type="text"
+            id="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+            placeholder="Ingresa tu usuario"
+            autoComplete="username"
+            required
+          />
+        </div>
+
+        {/* Contraseña */}
+        <div className="mb-5">
+          <label
+            htmlFor="password"
+            className="mb-2 block text-sm font-medium text-gray-900"
+          >
+            Contraseña
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+            placeholder="Ingresa tu contraseña"
+            autoComplete="current-password"
+            required
+          />
+        </div>
+
+        {/* Error */}
+        {error && (
+          <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            {error}
+          </p>
+        )}
+
+        {/* Botón */}
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? "Ingresando..." : "Ingresar"}
+        </button>
+
+        <p className="mt-6 text-center text-xs text-gray-400">
+          ERP Ligero · Sistema de gestión empresarial
+        </p>
+
+      </form>
     </div>
-
-    <div className="mb-5">
-      <label
-        htmlFor="password"
-        className="block mb-2.5 text-sm font-medium text-gray-900 select-none "
-      >
-        Contraseña
-      </label>
-
-      <input
-        type="password"
-        id="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full px-3 py-2.5  cursor-text"
-        placeholder="Ingresa tu contraseña"
-        required
-      />
-    </div>
-
-    {error && (
-      <p className="text-sm text-red-600 mb-4">
-        {error}
-      </p>
-    )}
-
-    <button
-      type="submit"
-      disabled={loading}
-      className="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 disabled:opacity-50"
-    >
-      {loading ? "Ingresando..." : "Ingresar"}
-    </button>
-  </form>
-</div>
-
   );
 }
 

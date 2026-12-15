@@ -99,9 +99,9 @@ function ProductForm({ onSubmit, initialData = null }) {
   };
 
   const inputClass =
-    "block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500";
+    "block w-full min-w-0 rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500";
 
-  const errorClass = "mt-1 text-sm text-red-600";
+  const errorClass = "mt-1.5 text-sm text-red-600";
 
   const clearFieldError = (field, isValid) => {
     if (isValid) {
@@ -114,21 +114,29 @@ function ProductForm({ onSubmit, initialData = null }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      className="w-full min-w-0 space-y-5 sm:space-y-6"
+      noValidate
+    >
 
-      <h3 className="text-xl font-semibold text-gray-900">
+      <h3 className="text-lg font-semibold text-gray-900 sm:text-xl">
         {initialData?.id ? "Editar producto" : "Registrar producto"}
       </h3>
 
       {/* Nombre */}
-      <div>
+      <div className="min-w-0">
         <label className="mb-2 block text-sm font-medium text-gray-900">
           Nombre del producto
         </label>
 
         <input
           type="text"
-          className={`${inputClass} ${errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+          className={`${inputClass} ${
+            errors.name
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+              : ""
+          }`}
           placeholder="Ej. Teclado mecánico"
           value={name}
           onChange={(e) => {
@@ -143,19 +151,31 @@ function ProductForm({ onSubmit, initialData = null }) {
           maxLength={100}
         />
 
-        {errors.name && (
-          <p className={errorClass}>{errors.name}</p>
-        )}
+        <div className="mt-1 flex justify-between gap-2">
+          {errors.name ? (
+            <p className={errorClass}>{errors.name}</p>
+          ) : (
+            <span />
+          )}
+
+          <span className="shrink-0 text-xs text-gray-400">
+            {name.length}/100
+          </span>
+        </div>
       </div>
 
       {/* Descripción */}
-      <div>
+      <div className="min-w-0">
         <label className="mb-2 block text-sm font-medium text-gray-900">
           Descripción
         </label>
 
         <textarea
-          className={`${inputClass} ${errors.description ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+          className={`${inputClass} resize-y ${
+            errors.description
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+              : ""
+          }`}
           placeholder="Descripción del producto"
           rows="3"
           value={description}
@@ -168,83 +188,104 @@ function ProductForm({ onSubmit, initialData = null }) {
           maxLength={500}
         />
 
-        {errors.description && (
-          <p className={errorClass}>{errors.description}</p>
-        )}
+        <div className="mt-1 flex justify-between gap-2">
+          {errors.description ? (
+            <p className={errorClass}>{errors.description}</p>
+          ) : (
+            <span />
+          )}
+
+          <span className="shrink-0 text-xs text-gray-400">
+            {description.length}/500
+          </span>
+        </div>
       </div>
 
-      {/* Precio */}
-      <div>
-        <label className="mb-2 block text-sm font-medium text-gray-900">
-          Precio
-        </label>
+      {/* Precio y existencias */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-        <input
-          type="number"
-          className={`${inputClass} ${errors.price ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
-          placeholder="0.00"
-          min="0.01"
-          step="0.01"
-          value={price}
-          onChange={(e) => {
-            const value = e.target.value;
-            setPrice(value);
+        {/* Precio */}
+        <div className="min-w-0">
+          <label className="mb-2 block text-sm font-medium text-gray-900">
+            Precio (C$)
+          </label>
 
-            clearFieldError(
-              "price",
-              value !== "" &&
-              Number.isFinite(Number(value)) &&
-              Number(value) > 0
-            );
-          }}
-        />
+          <input
+            type="number"
+            className={`${inputClass} ${
+              errors.price
+                ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+                : ""
+            }`}
+            placeholder="0.00"
+            min="0.01"
+            step="0.01"
+            value={price}
+            onChange={(e) => {
+              const value = e.target.value;
+              setPrice(value);
 
-        {errors.price && (
-          <p className={errorClass}>{errors.price}</p>
-        )}
-      </div>
+              clearFieldError(
+                "price",
+                value !== "" &&
+                  Number.isFinite(Number(value)) &&
+                  Number(value) > 0
+              );
+            }}
+          />
 
-      {/* Existencias */}
-      <div>
-        <label className="mb-2 block text-sm font-medium text-gray-900">
-          Existencias
-        </label>
+          {errors.price && (
+            <p className={errorClass}>{errors.price}</p>
+          )}
+        </div>
 
-        <input
-          type="number"
-          className={`${inputClass} ${errors.stock ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
-          placeholder="0"
-          min="0"
-          step="1"
-          value={stock}
-          onChange={(e) => {
-            const value = e.target.value;
-            setStock(value);
+        {/* Existencias */}
+        <div className="min-w-0">
+          <label className="mb-2 block text-sm font-medium text-gray-900">
+            Existencias
+          </label>
 
-            clearFieldError(
-              "stock",
-              value !== "" &&
-              Number.isInteger(Number(value)) &&
-              Number(value) > 0
-            );
-          }}
-        />
+          <input
+            type="number"
+            className={`${inputClass} ${
+              errors.stock
+                ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+                : ""
+            }`}
+            placeholder="0"
+            min="0"
+            step="1"
+            value={stock}
+            onChange={(e) => {
+              const value = e.target.value;
+              setStock(value);
 
-        {errors.stock && (
-          <p className={errorClass}>{errors.stock}</p>
-        )}
+              clearFieldError(
+                "stock",
+                value !== "" &&
+                  Number.isInteger(Number(value)) &&
+                  Number(value) >= 0
+              );
+            }}
+          />
+
+          {errors.stock && (
+            <p className={errorClass}>{errors.stock}</p>
+          )}
+        </div>
       </div>
 
       {/* Error de la API */}
       {submitError && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p className="break-words rounded-lg bg-red-50 p-3 text-sm text-red-700">
           {submitError}
         </p>
       )}
 
+      {/* Botón */}
       <button
         type="submit"
-        className="w-full rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300"
+        className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300"
       >
         {initialData?.id ? "Guardar cambios" : "Registrar producto"}
       </button>
@@ -254,4 +295,3 @@ function ProductForm({ onSubmit, initialData = null }) {
 }
 
 export default ProductForm;
-

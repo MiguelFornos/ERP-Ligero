@@ -192,9 +192,9 @@ function SaleForm({ onSubmit }) {
     };
 
     const inputClass =
-        "block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500";
+        "block w-full min-w-0 rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500";
 
-    const errorClass = "mt-1 text-sm text-red-600";
+    const errorClass = "mt-1.5 text-sm text-red-600";
 
     if (loading) {
         return (
@@ -205,14 +205,14 @@ function SaleForm({ onSubmit }) {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <form onSubmit={handleSubmit} className="w-full min-w-0 space-y-5 sm:space-y-6" noValidate>
 
-            <h3 className="text-xl font-semibold text-gray-900">
+            <h3 className="text-lg font-semibold text-gray-900 sm:text-xl">
                 Registrar nueva venta
             </h3>
 
             {/* Cliente */}
-            <div>
+            <div className="min-w-0">
                 <label className="mb-2 block text-sm font-medium text-gray-900">
                     Cliente
                 </label>
@@ -257,130 +257,142 @@ function SaleForm({ onSubmit }) {
                 )}
             </div>
 
-            {/* Seleccionar producto */}
-            <div>
-                <label className="mb-2 block text-sm font-medium text-gray-900">
-                    Producto
-                </label>
+            {/* Seleccionar producto y cantidad */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_140px] sm:items-end">
 
-                <select
-                    className={inputClass}
-                    value={productId}
-                    onChange={(e) => {
-                        setProductId(e.target.value);
-                        setErrors(prev => ({ ...prev, product: "" }));
-                    }}
-                >
-                    <option value="">Seleccionar producto</option>
+                <div className="min-w-0">
+                    <label className="mb-2 block text-sm font-medium text-gray-900">
+                        Producto
+                    </label>
 
-                    {products.map(product => (
-                        <option
-                            key={product.id ?? product.Id}
-                            value={product.id ?? product.Id}
-                        >
-                            {product.name ?? product.Name} -
-                            {" "}C$ {Number(product.price ?? product.Price).toFixed(2)}
-                            {" "}(Stock: {product.stock ?? product.Stock})
-                        </option>
-                    ))}
-                </select>
+                    <select
+                        className={inputClass}
+                        value={productId}
+                        onChange={(e) => {
+                            setProductId(e.target.value);
+                            setErrors(prev => ({ ...prev, product: "" }));
+                        }}
+                    >
+                        <option value="">Seleccionar producto</option>
 
-                {errors.product && (
-                    <p className={errorClass}>{errors.product}</p>
-                )}
+                        {products.map(product => (
+                            <option
+                                key={product.id ?? product.Id}
+                                value={product.id ?? product.Id}
+                            >
+                                {product.name ?? product.Name} -
+                                {" "}C$ {Number(product.price ?? product.Price).toFixed(2)}
+                                {" "}(Stock: {product.stock ?? product.Stock})
+                            </option>
+                        ))}
+                    </select>
 
-                {products.length === 0 && (
-                    <p className={errorClass}>
-                        No hay productos activos disponibles.
-                    </p>
-                )}
-            </div>
+                    {errors.product && (
+                        <p className={errorClass}>{errors.product}</p>
+                    )}
 
-            {/* Cantidad */}
-            <div>
-                <label className="mb-2 block text-sm font-medium text-gray-900">
-                    Cantidad
-                </label>
+                    {products.length === 0 && (
+                        <p className={errorClass}>
+                            No hay productos activos disponibles.
+                        </p>
+                    )}
+                </div>
 
-                <input
-                    type="number"
-                    min="1"
-                    step="1"
-                    className={inputClass}
-                    value={quantity}
-                    onChange={(e) => {
-                        setQuantity(e.target.value);
-                        setErrors(prev => ({ ...prev, quantity: "" }));
-                    }}
-                />
+                <div className="min-w-0">
+                    <label className="mb-2 block text-sm font-medium text-gray-900">
+                        Cantidad
+                    </label>
 
-                {errors.quantity && (
-                    <p className={errorClass}>{errors.quantity}</p>
-                )}
+                    <input
+                        type="number"
+                        min="1"
+                        step="1"
+                        className={inputClass}
+                        value={quantity}
+                        onChange={(e) => {
+                            setQuantity(e.target.value);
+                            setErrors(prev => ({ ...prev, quantity: "" }));
+                        }}
+                    />
+
+                    {errors.quantity && (
+                        <p className={errorClass}>{errors.quantity}</p>
+                    )}
+                </div>
             </div>
 
             <button
                 type="button"
                 onClick={handleAddProduct}
                 disabled={products.length === 0}
-                className="w-full rounded-lg border border-blue-700 px-5 py-2.5 text-sm font-medium text-blue-700 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-lg border border-blue-700 px-5 py-3 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
-                Agregar producto
+                + Agregar producto
             </button>
 
             {/* Detalle de la venta */}
-            <div className="overflow-x-auto rounded-lg border border-gray-200">
-                <table className="w-full text-left text-sm">
+            <div className="min-w-0">
+                <h4 className="mb-3 text-sm font-semibold text-gray-800">
+                    Productos de la venta
+                </h4>
 
-                    <thead className="bg-gray-50 text-xs uppercase text-gray-600">
-                        <tr>
-                            <th className="px-4 py-3">Producto</th>
-                            <th className="px-4 py-3">Precio</th>
-                            <th className="px-4 py-3">Cantidad</th>
-                            <th className="px-4 py-3">Subtotal</th>
-                            <th className="px-4 py-3">Acción</th>
-                        </tr>
-                    </thead>
+                <div className="overflow-x-auto rounded-lg border border-gray-200">
+                    <table className="w-full min-w-[650px] text-left text-sm">
 
-                    <tbody className="divide-y divide-gray-100">
-                        {items.map(item => (
-                            <tr key={item.productId}>
-                                <td className="px-4 py-3">{item.name}</td>
-
-                                <td className="px-4 py-3">
-                                    C$ {item.price.toFixed(2)}
-                                </td>
-
-                                <td className="px-4 py-3">{item.quantity}</td>
-
-                                <td className="px-4 py-3 font-medium">
-                                    C$ {item.subTotal.toFixed(2)}
-                                </td>
-
-                                <td className="px-4 py-3">
-                                    <button
-                                        type="button"
-                                        onClick={() => handleRemoveProduct(item.productId)}
-                                        className="font-medium text-red-600 hover:text-red-800"
-                                    >
-                                        Eliminar
-                                    </button>
-                                </td>
-                            </tr>
-                        ))}
-
-                        {items.length === 0 && (
+                        <thead className="bg-gray-50 text-xs uppercase text-gray-600">
                             <tr>
-                                <td
-                                    colSpan="5"
-                                    className="px-4 py-6 text-center text-gray-500"
-                                >
-                                    No hay productos agregados.
-                                </td>
+                                <th className="whitespace-nowrap px-4 py-3">Producto</th>
+                                <th className="whitespace-nowrap px-4 py-3">Precio</th>
+                                <th className="whitespace-nowrap px-4 py-3">Cantidad</th>
+                                <th className="whitespace-nowrap px-4 py-3">Subtotal</th>
+                                <th className="whitespace-nowrap px-4 py-3">Acción</th>
                             </tr>
-                        )}
-                    </tbody>
-                </table>
+                        </thead>
+
+                        <tbody className="divide-y divide-gray-100">
+                            {items.map(item => (
+                                <tr key={item.productId}>
+                                    <td className="px-4 py-3">{item.name}</td>
+
+                                    <td className="whitespace-nowrap px-4 py-3">
+                                        C$ {item.price.toFixed(2)}
+                                    </td>
+
+                                    <td className="px-4 py-3">{item.quantity}</td>
+
+                                    <td className="whitespace-nowrap px-4 py-3 font-medium">
+                                        C$ {item.subTotal.toFixed(2)}
+                                    </td>
+
+                                    <td className="px-4 py-3">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleRemoveProduct(item.productId)}
+                                            className="font-medium text-red-600 hover:text-red-800"
+                                        >
+                                            Eliminar
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+
+                            {items.length === 0 && (
+                                <tr>
+                                    <td
+                                        colSpan="5"
+                                        className="px-4 py-6 text-center text-gray-500"
+                                    >
+                                        No hay productos agregados.
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+
+                <p className="mt-2 text-xs text-gray-500 sm:hidden">
+                    Desliza la tabla horizontalmente para ver todas las columnas.
+                </p>
             </div>
 
             {errors.items && (
@@ -388,19 +400,19 @@ function SaleForm({ onSubmit }) {
             )}
 
             {/* Total */}
-            <div className="flex justify-between rounded-lg bg-gray-50 p-4">
-                <span className="font-semibold text-gray-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-gray-50 p-4 sm:p-5">
+                <span className="text-sm font-semibold text-gray-800 sm:text-base">
                     Total de la venta
                 </span>
 
-                <span className="text-xl font-bold text-gray-900">
+                <span className="text-xl font-bold text-gray-900 sm:text-2xl">
                     C$ {total.toFixed(2)}
                 </span>
             </div>
 
             {/* Error */}
             {submitError && (
-                <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                <p className="break-words rounded-lg bg-red-50 p-3 text-sm text-red-700">
                     {submitError}
                 </p>
             )}
@@ -408,7 +420,7 @@ function SaleForm({ onSubmit }) {
             <button
                 type="submit"
                 disabled={customers.length === 0 || products.length === 0}
-                className="w-full rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 Registrar venta
             </button>
@@ -418,5 +430,3 @@ function SaleForm({ onSubmit }) {
 }
 
 export default SaleForm;
-
-

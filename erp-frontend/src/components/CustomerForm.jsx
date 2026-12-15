@@ -96,9 +96,9 @@ function CustomerForm({ onSubmit, initialData = null }) {
   };
 
   const inputClass =
-    "block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500";
+    "block w-full min-w-0 rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500";
 
-  const errorClass = "mt-1 text-sm text-red-600";
+  const errorClass = "mt-1.5 text-sm text-red-600";
 
   const clearFieldError = (field, isValid) => {
     if (isValid) {
@@ -111,21 +111,29 @@ function CustomerForm({ onSubmit, initialData = null }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      className="w-full min-w-0 space-y-5 sm:space-y-6"
+      noValidate
+    >
 
-      <h3 className="text-xl font-semibold text-gray-900">
+      <h3 className="text-lg font-semibold text-gray-900 sm:text-xl">
         {initialData?.id ? "Editar cliente" : "Registrar cliente"}
       </h3>
 
       {/* Nombre completo */}
-      <div>
+      <div className="min-w-0">
         <label className="mb-2 block text-sm font-medium text-gray-900">
           Nombre completo
         </label>
 
         <input
           type="text"
-          className={`${inputClass} ${errors.fullName ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+          className={`${inputClass} ${
+            errors.fullName
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+              : ""
+          }`}
           placeholder="Ej. Juan Pérez López"
           value={fullName}
           onChange={(e) => {
@@ -140,20 +148,33 @@ function CustomerForm({ onSubmit, initialData = null }) {
           maxLength={150}
         />
 
-        {errors.fullName && (
-          <p className={errorClass}>{errors.fullName}</p>
-        )}
+        <div className="mt-1 flex justify-between gap-2">
+          {errors.fullName ? (
+            <p className={errorClass}>{errors.fullName}</p>
+          ) : (
+            <span />
+          )}
+
+          <span className="shrink-0 text-xs text-gray-400">
+            {fullName.length}/150
+          </span>
+        </div>
       </div>
 
       {/* Correo electrónico */}
-      <div>
+      <div className="min-w-0">
         <label className="mb-2 block text-sm font-medium text-gray-900">
           Correo electrónico
+          <span className="ml-1 font-normal text-gray-500">(opcional)</span>
         </label>
 
         <input
           type="email"
-          className={`${inputClass} ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+          className={`${inputClass} ${
+            errors.email
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+              : ""
+          }`}
           placeholder="Ej. juan@gmail.com"
           value={email}
           onChange={(e) => {
@@ -163,26 +184,40 @@ function CustomerForm({ onSubmit, initialData = null }) {
             clearFieldError(
               "email",
               value.trim().length <= 150 &&
-              (value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()))
+                (value.trim() === "" ||
+                  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()))
             );
           }}
           maxLength={150}
         />
 
-        {errors.email && (
-          <p className={errorClass}>{errors.email}</p>
-        )}
+        <div className="mt-1 flex justify-between gap-2">
+          {errors.email ? (
+            <p className={errorClass}>{errors.email}</p>
+          ) : (
+            <span />
+          )}
+
+          <span className="shrink-0 text-xs text-gray-400">
+            {email.length}/150
+          </span>
+        </div>
       </div>
 
       {/* Teléfono */}
-      <div>
+      <div className="min-w-0">
         <label className="mb-2 block text-sm font-medium text-gray-900">
           Teléfono
+          <span className="ml-1 font-normal text-gray-500">(opcional)</span>
         </label>
 
         <input
           type="tel"
-          className={`${inputClass} ${errors.phone ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+          className={`${inputClass} ${
+            errors.phone
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+              : ""
+          }`}
           placeholder="Ej. 88881234"
           value={phone}
           onChange={(e) => {
@@ -192,7 +227,8 @@ function CustomerForm({ onSubmit, initialData = null }) {
             clearFieldError(
               "phone",
               value.trim().length <= 20 &&
-              (value.trim() === "" || /^[0-9+\-\s()]{7,20}$/.test(value.trim()))
+                (value.trim() === "" ||
+                  /^[0-9+\-\s()]{7,20}$/.test(value.trim()))
             );
           }}
           maxLength={20}
@@ -205,14 +241,15 @@ function CustomerForm({ onSubmit, initialData = null }) {
 
       {/* Error de la API */}
       {submitError && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p className="break-words rounded-lg bg-red-50 p-3 text-sm text-red-700">
           {submitError}
         </p>
       )}
 
+      {/* Botón */}
       <button
         type="submit"
-        className="w-full rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300"
+        className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300"
       >
         {initialData?.id ? "Guardar cambios" : "Registrar cliente"}
       </button>
